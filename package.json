@@ -1,0 +1,53 @@
+{
+  "name": "proxyverge-mcp",
+  "version": "1.0.0",
+  "mcpName": "com.proxyverge/mcp",
+  "description": "Official MCP server bridge for ProxyVerge — live pricing, US AT&T Static ISP, non-expiring Residential & 4G/5G Mobile proxies, AMD EPYC VPS & 100 Gbps VDS over Streamable HTTP.",
+  "type": "module",
+  "main": "./src/bridge.mjs",
+  "exports": {
+    ".": "./src/bridge.mjs"
+  },
+  "bin": {
+    "proxyverge-mcp": "bin/cli.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/bridge.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "proxy",
+    "proxies",
+    "residential-proxy",
+    "mobile-proxy",
+    "static-isp",
+    "att-proxy",
+    "socks5",
+    "vps",
+    "vds",
+    "web-scraping",
+    "ai-agent",
+    "proxyverge"
+  ],
+  "homepage": "https://proxyverge.com/mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vasilovoleg18-afk/proxyverge-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vasilovoleg18-afk/proxyverge-mcp/issues"
+  },
+  "author": "ProxyVerge <support@proxyverge.com> (https://proxyverge.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "README.md",
+    "LICENSE"
+  ]
+}
