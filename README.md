@@ -1,5 +1,7 @@
 # proxyverge-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-vasilovoleg18-afk-proxyverge-mcp-71d791a2/badge.svg)](https://www.tensorblock.co/mcp/servers/github-vasilovoleg18-afk-proxyverge-mcp-71d791a2)
+
 Official zero-dependency **Model Context Protocol (MCP)** stdio bridge for **[ProxyVerge](https://proxyverge.com/mcp?utm_source=github&utm_medium=repo&utm_campaign=mcp)** — connect Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, or any MCP client to live proxy carrier stock, instant pricing quotes, code generation, and spend-capped infrastructure ordering.
 
 - **Official MCP Registry:** [`com.proxyverge/mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.proxyverge/mcp)
