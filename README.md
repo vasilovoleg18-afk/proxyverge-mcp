@@ -3,12 +3,21 @@
 Official zero-dependency **Model Context Protocol (MCP)** stdio bridge for **[ProxyVerge](https://proxyverge.com/mcp?utm_source=github&utm_medium=repo&utm_campaign=mcp)** — connect Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, or any MCP client to live proxy carrier stock, instant pricing quotes, code generation, and spend-capped infrastructure ordering.
 
 - **Official MCP Registry:** [`com.proxyverge/mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.proxyverge/mcp)
+- **Glama MCP Directory:** [`vasilovoleg18-afk/proxyverge-mcp`](https://glama.ai/mcp/servers/vasilovoleg18-afk/proxyverge-mcp)
 - **npm Package:** [`proxyverge-mcp`](https://www.npmjs.com/package/proxyverge-mcp)
 - **Remote Streamable HTTP MCP (Zero-Key Public Discovery):** `https://proxyverge.com/api/mcp/public`
 - **Remote Streamable HTTP MCP (Authenticated):** `https://proxyverge.com/api/mcp`
 - **MCP Manifest:** `https://proxyverge.com/.well-known/mcp.json`
 - **OpenAPI 3.1 Spec:** `https://proxyverge.com/openapi.json`
 - **Full LLM Reference:** `https://proxyverge.com/llms-full.txt`
+
+## Inspect & Try Online on Glama
+
+[![ProxyVerge MCP server](https://glama.ai/mcp/servers/vasilovoleg18-afk/proxyverge-mcp/badges/card.svg)](https://glama.ai/mcp/servers/vasilovoleg18-afk/proxyverge-mcp)
+
+Visit the **[ProxyVerge MCP Server listing on Glama](https://glama.ai/mcp/servers/vasilovoleg18-afk/proxyverge-mcp)** before installing locally to:
+- browse all 18 exposed MCP tools, schemas, and quality score;
+- test the Zero-Key endpoint interactively using [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ## Supported Infrastructure (Live Catalog)
 
