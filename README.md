@@ -1,9 +1,12 @@
 # proxyverge-mcp
 
+**English** | [简体中文](./README.zh-CN.md) | [Русский](./README.ru.md)
+
 Official zero-dependency **Model Context Protocol (MCP)** stdio bridge for **[ProxyVerge](https://proxyverge.com/mcp?utm_source=github&utm_medium=repo&utm_campaign=mcp)** — connect Claude Desktop, Claude Code, Cursor, Windsurf, VS Code, or any MCP client to live proxy carrier stock, instant pricing quotes, code generation, and spend-capped infrastructure ordering.
 
 - **Official MCP Registry:** [`com.proxyverge/mcp`](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.proxyverge/mcp)
 - **Glama MCP Directory:** [`vasilovoleg18-afk/proxyverge-mcp`](https://glama.ai/mcp/servers/vasilovoleg18-afk/proxyverge-mcp)
+- **mcpservers.org:** [`proxyverge-com-mcp`](https://mcpservers.org/servers/proxyverge-com-mcp)
 - **npm Package:** [`proxyverge-mcp`](https://www.npmjs.com/package/proxyverge-mcp)
 - **Remote Streamable HTTP MCP (Zero-Key Public Discovery):** `https://proxyverge.com/api/mcp/public`
 - **Remote Streamable HTTP MCP (Authenticated):** `https://proxyverge.com/api/mcp`
