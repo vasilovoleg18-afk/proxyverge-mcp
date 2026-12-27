@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "proxyverge": {
+      "url": "https://proxyverge.com/api/mcp/public"
+    },
+    "proxyverge-stdio": {
+      "command": "npx",
+      "args": ["-y", "proxyverge-mcp"]
+    }
+  }
+}
