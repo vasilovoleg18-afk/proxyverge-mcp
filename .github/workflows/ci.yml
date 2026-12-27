@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node ${{ matrix.node-version }} tests & manifest validation
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Validate JSON manifests
+        run: |
+          node -e "
+            const fs = require('node:fs');
+            for (const f of ['package.json', 'glama.json', '.mcp.json']) {
+              JSON.parse(fs.readFileSync(f, 'utf8'));
+              console.log('OK:', f);
+            }
+          "
+
+      - name: Run unit & live Zero-Key MCP tests
+        run: npm test
+
+  docker:
+    name: Docker image build & smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t proxyverge-mcp:ci .
+
+      - name: Smoke test CLI version & Zero-Key MCP initialize
+        run: |
+          docker run --rm proxyverge-mcp:ci --version
+          printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"ci","version":"1.0.0"}}}\n' \
+            | docker run --rm -i proxyverge-mcp:ci \
+            | grep -q '"protocolVersion"'
