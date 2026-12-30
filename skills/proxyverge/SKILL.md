@@ -11,12 +11,16 @@ Use this skill when a user needs live proxy pricing, rotating non-expiring traff
 ## Quick Start (Zero-Key MCP — No Account Required)
 
 - **Remote Streamable HTTP (public discovery):** `https://proxyverge.com/api/mcp/public`
-- **Remote Streamable HTTP (authenticated):** `https://proxyverge.com/api/mcp` (`Authorization: Bearer pv_live_...` or `X-API-Key`)
-- **Local stdio bridge (Claude Desktop, Cursor, Windsurf):** `npx -y proxyverge-mcp`
+- **Remote Streamable HTTP (authenticated):** `https://proxyverge.com/api/mcp` (`Authorization: Bearer` sourced from `PROXYVERGE_API_KEY` env var, or `X-API-Key`). Never print the key, pass its raw value in command arguments, or store it in tracked files.
 - **Official MCP Registry ID:** `com.proxyverge/mcp`
 
 ```bash
+# Default: Zero-Key read-only discovery (no account, no API key)
 claude mcp add --transport http proxyverge https://proxyverge.com/api/mcp/public
+codex mcp add proxyverge --url https://proxyverge.com/api/mcp/public
+
+# Optional: authenticated management (references env var by name)
+codex mcp add proxyverge-auth --url https://proxyverge.com/api/mcp --bearer-token-env-var PROXYVERGE_API_KEY
 ```
 
 ## Live Catalog & Plan Selection (Core #1 First)
@@ -36,9 +40,12 @@ claude mcp add --transport http proxyverge https://proxyverge.com/api/mcp/public
 3. `recommend_proxies` — match workload type (web scraping, antidetect browser profile, small test, fixed long session, bulk `/24`, or VPS) to the best active plan.
 4. `quote_order` — compute exact USD order cost before proposing or placing an order.
 5. `generate_code_snippet` or `get_checkout_link` — output ready-to-run cURL / Python / Node.js / Playwright code or a pre-filled checkout URL.
-6. Authenticated actions (requires `pv_live_...` key with `$0` min deposit, server-side `maxOrderCents`, 24h `dailyCapCents`, and optional `readOnly`): `get_account`, `list_orders`, `get_order`, `buy_order` (two-step confirmation + `max_total_usd` + 24h `idempotency_key`), `get_proxies`, `set_isp_auth`, `renew_order`, `topup_order`, `get_usage`, `get_server_status`, `server_power`, `check_proxy`.
+6. Authenticated actions (requires `PROXYVERGE_API_KEY` env var with `$0` min deposit, server-side `maxOrderCents`, 24h `dailyCapCents`, and optional `readOnly`):
+   - **Read tools:** `get_account`, `list_orders`, `get_order`, `get_proxies`, `get_usage`, `get_server_status`, `check_proxy`.
+   - **Spending actions (`buy_order`, `renew_order`, `topup_order`):** require a fresh quote and explicit user approval of the exact quoted USD amount (`max_total_usd`) in the current conversation; `buy_order` also requires two-step confirmation and a 24-hour `idempotency_key`.
+   - **Non-spending management actions (`set_isp_auth`, `server_power`):** require explicit per-action user confirmation naming the target order or server ID and requested change in the current conversation (no USD quote step is required).
 
-## Hard Technical & Policy Constraints
+## Limitations
 
 - **Always verify live prices** via `list_products` or `GET https://proxyverge.com/api/catalog` before quoting.
 - **German Static ISP is NOT sold.** German IPs are rotating Residential Pro, Mobile 4G/5G Pro, or Proxy Trio (state, city, or ASN targeting).
@@ -60,3 +67,4 @@ claude mcp add --transport http proxyverge https://proxyverge.com/api/mcp/public
 - US AT&T Static ISP: https://proxyverge.com/proxies/static-isp/att
 - Virginia servers: https://proxyverge.com/servers/vps-vds
 - GitHub repository & skill source: https://github.com/vasilovoleg18-afk/proxyverge-mcp
+- Listed in: https://aaskills.tech/skill/proxyverge-mcp | https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/proxyverge-mcp/SKILL.md | https://mcprush.com/proxyverge/proxyverge-mcp | https://sealkeeper.run/services/proxyverge.com/proxyverge-com
